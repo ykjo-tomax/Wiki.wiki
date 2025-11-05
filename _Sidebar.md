@@ -4,13 +4,6 @@
 
 ---
 
-### 🔍 Quick Search
-<form action="https://github.com/YOUR_ORG/YOUR_REPO/wiki" method="get" style="margin-bottom:10px;">
-  <input type="text" name="q" placeholder="Search Wiki..." style="width:100%;padding:6px;border-radius:6px;border:1px solid #ddd;">
-</form>
-
----
-
 <details open>
   <summary><b>⚙️ Salesforce Error Handling</b></summary>
   <ul>

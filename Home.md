@@ -1,69 +1,92 @@
 <h1 align="center">🚀 Salesforce Internal Wiki</h1>
-
-<p align="center">Troubleshooting • Debug • Release Updates • Reference Docs</p>
-
----
-
-## 🔍 Quick Search
-
-> 검색하고 싶은 키워드를 입력 후 **Enter**를 눌러주세요.  
-> GitHub Wiki 전체에서 페이지 제목(`.md` 파일명)과 본문 내용을 검색합니다.
-
-<form action="https://github.com/YOUR_ORG/YOUR_REPO/wiki/search" method="get">
-  <input type="text" name="q" placeholder="Search Wiki..." style="width:100%;padding:8px;border-radius:8px;border:1px solid #ccc;">
-</form>
-
-> 🔗 또는 직접 이동: [Open Wiki Search Page](https://github.com/YOUR_ORG/YOUR_REPO/wiki/search?q=)
+<p align="center">Error Handling • Debugging • Release Notes • Reference Docs</p>
 
 ---
 
-## ⚙️ Salesforce Error Handling
+## ⚠️ Troubleshooting (문제 해결 사례)
 
-| 문서 | 설명 |
-|------|------|
-| [Common Error Codes](Common-Error-Codes) | 자주 발생하는 에러 코드와 해결 가이드 |
-| [Debug Log Analysis](Debug-Tips) | 디버그 로그 분석 절차 및 필터링 팁 |
-| [SOQL Timeout Issues](SOQL-Timeout-Issues) | SOQL 쿼리 타임아웃 원인 및 해결방안 |
+---
+
+### ❌ Trigger 실행 시 Permission Error 발생
+**원인:** 특정 사용자 프로파일에서 Object 접근 권한 미설정  
+**해결:** 관련 Object의 Read/Write 권한을 Profile 또는 Permission Set에서 추가  
+🔗 [Permission Setup 문서 보기](Permission-Setup)
+
+---
+
+### ⚡ API 연동 시 Token Expired 오류
+**원인:** 외부 서버와의 세션 만료 시간 불일치  
+**해결:** Token Refresh Logic 개선 및 일정 주기 재발급 로직 추가  
+🔗 [API Integration 문서 보기](API-Integration)
+
+---
+
+### 🕒 SOQL Timeout 발생
+**원인:** 비선택적 필터로 인해 인덱스 미사용  
+**해결:** 조건절 인덱싱 필드로 제한하거나 Query Plan Tool로 점검  
+🔗 [SOQL Timeout Issues 문서 보기](SOQL-Timeout-Issues)
+
+---
+
+### 🧩 Trigger 중복 실행 문제
+**원인:** after update trigger 내에서 재귀 호출 발생  
+**해결:** static 변수 사용 또는 Trigger Framework 패턴 적용  
+🔗 [Trigger Troubleshooting 보기](Trigger-Issues)
 
 ---
 
 ## 🧠 Debug & Logs
 
-| 문서 | 설명 |
-|------|------|
-| [Apex Debugging Guide](Apex-Debugging) | Apex 코드 디버깅 절차 |
-| [Trigger Troubleshooting](Trigger-Issues) | 트리거 충돌 및 성능 이슈 해결법 |
-| [Integration Log Tracking](Integration-Logs) | 외부 연동 로그 추적 가이드 |
+- [Apex Debugging Guide](Apex-Debugging) — Apex 코드 실행 추적 및 로깅 전략  
+- [Debug Log Analysis](Debug-Tips) — 로그 필터링 및 주요 Exception 확인법  
+- [Integration Log Tracking](Integration-Logs) — 외부 연동 로그 모니터링 가이드  
 
 ---
 
 ## 📦 Release & Update Notes
 
-| 릴리스 버전 | 주요 변경 사항 |
-|--------------|----------------|
-| [2025 Feb Release](Release-2025-Feb) | Permission 수정 및 Data Sync 개선 |
-| [2025 Mar Release](Release-2025-Mar) | File Object 개선 및 UI 보강 |
-| [Patch Updates](Patch-Updates) | Hotfix / 긴급 패치 내용 |
+---
+
+### 2025 Mar Release
+**주요 변경 사항:** Lightning Page 성능 개선, Validation Rule 보강  
+🔗 [Release Notes 보기](Release-2025-Mar)
+
+---
+
+### 2025 Feb Release
+**주요 변경 사항:** Permission 모델 리팩터링, File Sync 안정화  
+🔗 [Release Notes 보기](Release-2025-Feb)
+
+---
+
+### Patch Updates
+**주요 변경 사항:** Hotfix / 긴급 패치 내역 집계  
+🔗 [Patch Updates 보기](Patch-Updates)
 
 ---
 
 ## 📚 Reference Docs
 
-| 문서 | 설명 |
-|------|------|
-| [API Integration](API-Integration) | 내부/외부 API 연동 규칙 및 샘플 |
-| [Permission Setup](Permission-Setup) | 접근 권한 및 Role 설정 방법 |
-| [SSO Troubleshooting](SSO-Troubleshooting) | Okta / Salesforce 인증 문제 해결 |
+---
+
+### 📘 API Integration
+내부·외부 API 연동 규칙, 인증 토큰 관리, 요청/응답 샘플  
+🔗 [문서 보기](API-Integration)
 
 ---
 
-## 🧩 추가 자료
+### 🔐 Permission Setup
+Profile 및 Permission Set 구조, Role Hierarchy 설계 원칙  
+🔗 [문서 보기](Permission-Setup)
 
-- [Contributors](Contributors)
-- [About This Wiki](About)
-- [Home](Home)
+---
+
+### 🔑 SSO Troubleshooting
+Okta / Salesforce 인증 구성 및 인증서 갱신 절차  
+🔗 [문서 보기](SSO-Troubleshooting)
 
 ---
 
 <p align="center">
-  <sub>
+  <sub>Maintained by YOUR_TEAM • Last Updated: 2025-11</sub>
+</p>

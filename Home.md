@@ -1,92 +1,112 @@
 <h1 align="center">🚀 Salesforce Internal Wiki</h1>
-<p align="center">Error Handling • Debugging • Release Notes • Reference Docs</p>
+<p align="center">Admin Configuration • Developer Debug • Release • API • Security</p>
 
 ---
 
-## ⚠️ Troubleshooting (문제 해결 사례)
+## 📂 Wiki Directory
+
+> Salesforce 운영 및 개발 중 발생한 이슈, 변경사항, 레퍼런스를 체계적으로 분류합니다.  
+> 아래 카테고리를 클릭하면 세부 내용을 확인할 수 있습니다.
 
 ---
 
-### ❌ Trigger 실행 시 Permission Error 발생
-**원인:** 특정 사용자 프로파일에서 Object 접근 권한 미설정  
-**해결:** 관련 Object의 Read/Write 권한을 Profile 또는 Permission Set에서 추가  
-🔗 [Permission Setup 문서 보기](Permission-Setup)
+<details open>
+  <summary><b>🧭 Admin 관련 (Admin Operations)</b></summary>
+
+<br>  
+
+&nbsp;&nbsp;**🔧 설정 / 권한 이슈**
+
+- [Permission Setup](Permission-Setup) — Profile, Permission Set 접근 권한 구조 정리
+- [Record Type Access Error](RecordType-Error) — 사용자별 Record Type 미할당 이슈
+- [Validation Rule Conflicts](Validation-Conflict) — 중복 Validation Rule 충돌 사례
+- [Sharing Rule Setup](Sharing-Rule) — 레코드 공유 설정 및 예외 케이스 정리
+
+&nbsp;&nbsp;**⚙️ 배포 / 구성 문제**
+- [Change Set Deployment Errors](ChangeSet-Errors) — Inbound Change Set 오류 사례 정리
+- [Layout Name Conflict](Layout-Conflict) — 중복 이름 오류 및 해결방안
+- [Navigation Item Visibility](Navigation-Issue) — App Navigation 메뉴 표시 문제
+- [File Count Sync Delay](FileCount-Delay) — 파일 업로드 후 카운트 지연 현상
+
+</details>
 
 ---
 
-### ⚡ API 연동 시 Token Expired 오류
-**원인:** 외부 서버와의 세션 만료 시간 불일치  
-**해결:** Token Refresh Logic 개선 및 일정 주기 재발급 로직 추가  
-🔗 [API Integration 문서 보기](API-Integration)
+<details>
+  <summary><b>🧩 Developer 관련 (Development Issues)</b></summary>
+
+<br>  
+
+&nbsp;&nbsp;**💻 코드 / 트리거 이슈**
+- [Trigger Permission Error](Trigger-Permission-Error) — Object 접근 권한 부족으로 트리거 실패
+- [Recursive Trigger Handling](Recursive-Trigger) — after update 중복 호출 방지 로직
+- [SOQL Timeout Issues](SOQL-Timeout-Issues) — 비효율 쿼리로 인한 Timeout 사례
+- [Bulk DML Optimization](Bulk-DML-Optimization) — 대용량 데이터 처리 최적화 전략
+
+&nbsp;&nbsp;**🧠 Debug / 로그 분석**
+- [Debug Log Analysis](Debug-Tips) — 로그 필터링, Exception 추적
+- [Apex Error Tracking](Apex-Error-Tracking) — Exception 핸들링 및 로깅 구조
+- [Test Class Patterns](Test-Patterns) — Mocking 및 비동기 테스트 패턴
+
+</details>
 
 ---
 
-### 🕒 SOQL Timeout 발생
-**원인:** 비선택적 필터로 인해 인덱스 미사용  
-**해결:** 조건절 인덱싱 필드로 제한하거나 Query Plan Tool로 점검  
-🔗 [SOQL Timeout Issues 문서 보기](SOQL-Timeout-Issues)
+<details>
+  <summary><b>📦 Release / Update Notes</b></summary>
+
+<br>  
+
+&nbsp;&nbsp;- [2025 March Release](Release-2025-Mar) — Lightning Page 성능 개선 및 Validation Rule 강화  
+&nbsp;&nbsp;- [2025 February Release](Release-2025-Feb) — Permission 구조 리팩터링 및 File Sync 안정화  
+&nbsp;&nbsp;- [Patch & Hotfix Updates](Patch-Updates) — 긴급 배포 및 버그 수정 내역  
+
+</details>
 
 ---
 
-### 🧩 Trigger 중복 실행 문제
-**원인:** after update trigger 내에서 재귀 호출 발생  
-**해결:** static 변수 사용 또는 Trigger Framework 패턴 적용  
-🔗 [Trigger Troubleshooting 보기](Trigger-Issues)
+<details>
+  <summary><b>🔌 API 연동 관련 (Integration)</b></summary>
+
+<br>  
+
+&nbsp;&nbsp;- [API Integration Guide](API-Integration) — REST API 구조 및 인증 규칙  
+&nbsp;&nbsp;- [Miraesoft Sync Logic](Miraesoft-Sync) — 단방향 데이터 동기화 구조  
+&nbsp;&nbsp;- [Token Expiration Issue](Token-Issue) — 외부 서버 인증 만료 사례  
+&nbsp;&nbsp;- [Transactional Outbox Pattern](Outbox-Pattern) — Kafka 발행 안정화 아키텍처  
+
+</details>
 
 ---
 
-## 🧠 Debug & Logs
+<details>
+  <summary><b>🔐 보안 / 인증 관련 (Security & SSO)</b></summary>
 
-- [Apex Debugging Guide](Apex-Debugging) — Apex 코드 실행 추적 및 로깅 전략  
-- [Debug Log Analysis](Debug-Tips) — 로그 필터링 및 주요 Exception 확인법  
-- [Integration Log Tracking](Integration-Logs) — 외부 연동 로그 모니터링 가이드  
+<br>  
 
----
+&nbsp;&nbsp;- [SSO Troubleshooting](SSO-Troubleshooting) — Okta / Salesforce SSO 설정 및 인증서 갱신  
+&nbsp;&nbsp;- [Certificate Renewal Policy](Certificate-Guide) — 인증서 만료 대응 절차  
+&nbsp;&nbsp;- [User Access Control](Access-Policy) — 사용자 접근 정책 및 로그인 제한  
+&nbsp;&nbsp;- [Session Management](Session-Timeout) — 세션 만료 및 자동 로그아웃 정책  
 
-## 📦 Release & Update Notes
-
----
-
-### 2025 Mar Release
-**주요 변경 사항:** Lightning Page 성능 개선, Validation Rule 보강  
-🔗 [Release Notes 보기](Release-2025-Mar)
+</details>
 
 ---
 
-### 2025 Feb Release
-**주요 변경 사항:** Permission 모델 리팩터링, File Sync 안정화  
-🔗 [Release Notes 보기](Release-2025-Feb)
+<details>
+  <summary><b>📚 Reference & Internal Docs</b></summary>
 
----
+<br>  
 
-### Patch Updates
-**주요 변경 사항:** Hotfix / 긴급 패치 내역 집계  
-🔗 [Patch Updates 보기](Patch-Updates)
+&nbsp;&nbsp;- [Apex Coding Standards](Apex-Standards) — 개발 컨벤션 및 네이밍 규칙  
+&nbsp;&nbsp;- [Deployment Process](Deployment-Guide) — Change Set / Metadata 배포 절차  
+&nbsp;&nbsp;- [Monitoring Dashboard](Monitoring-Dashboard) — 로그 수집 및 실시간 모니터링 구성  
+&nbsp;&nbsp;- [Data Sync Tracking Fields](Data-Sync-Tracking) — 변경 데이터 추적 플래그 관리  
 
----
-
-## 📚 Reference Docs
-
----
-
-### 📘 API Integration
-내부·외부 API 연동 규칙, 인증 토큰 관리, 요청/응답 샘플  
-🔗 [문서 보기](API-Integration)
-
----
-
-### 🔐 Permission Setup
-Profile 및 Permission Set 구조, Role Hierarchy 설계 원칙  
-🔗 [문서 보기](Permission-Setup)
-
----
-
-### 🔑 SSO Troubleshooting
-Okta / Salesforce 인증 구성 및 인증서 갱신 절차  
-🔗 [문서 보기](SSO-Troubleshooting)
+</details>
 
 ---
 
 <p align="center">
-  <sub>Maintained by YOUR_TEAM • Last Updated: 2025-11</sub>
+  <sub>Maintained by Salesforce CSS DevOps Team • Last Updated: 2025-11</sub>
 </p>
